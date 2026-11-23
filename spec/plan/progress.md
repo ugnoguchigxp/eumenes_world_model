@@ -1461,3 +1461,36 @@ APIの応答はfixtureと明示し、8時点すべてのnative wire→公開vali
 
 今回の3件は修正・検証済み。実モデルの意味品質・製品への配線をこの成功から
 主張せず、旧API品質の未受入は維持する。CI/commit/pushは実施していない。
+
+## Eumenesへの最新版導入と接続検証（2026年11月7日）
+
+ユーザーの明示依頼により、main `64033aa7618105d1c8ca7ddba831d21e9c0c1f9a` を
+Eumenesへ導入。src未commit変更0の固定配布物
+`eumenes-world-model-0.0.1-2cbdf5a5b960.tgz` を使用した。SHA-256は
+`2cbdf5a5b96053ad4f9ed10ca2bed03b8ca6b60cd034f7cf732e163e8ed63997`、
+source digestは `337b07126dd61299cdd19f77c4cd7dfe85318e7882964fca9f4c312c10a4998b`。
+契約版・7本のmigration id/hashは従来どおり、公開exportの削除なし。
+旧tgzと既存Memory runtimeを残し、他依存の変更は行っていない。
+
+Eumenesの既存Writer・Steward・照会・Memory依存登録・初期同期・忘却/復元を
+再利用した。最新版の厳密検証で拒否された実測fixtureに観測時刻を明示し、
+seedの登録/採用拒否を検出する。Gapの鮮度unknownの保持を検証した。
+領域verifyのBun 1.4.4出力parserも実出力へ適合させ、件数不一致を全体失敗に
+する契約を維持。製品側の意味判断・固定語句分岐や独自実行機構の追加なし。
+
+- 配布consumer **7 pass/0 fail**。hostの部分28件、World結合 **233 pass/0 fail**。
+  未settleのcandidate root供給、再流入防止、両journalと旧DBの復元、実SIGKILLを含む。
+- 検証基盤18件成功。固定コピーのhost領域verify
+  `world/memory/steward/conversation/agent-runtime/tool-runtime` は
+  **backend 912 pass/0 fail、Web 85 pass/0 fail**。型・build・境界等も成功。
+  前後revisionは `e1d457a1e3197eb34203f7a65d7116cd28bf2491e1a5b6d48792680cc0a56c06`
+  一致、integrityErrorsは空。対象10ファイルは作業ツリーとbyte一致。
+- 既存稼働APIをGETのみで確認。22:57 JST時点でserver/LARM ready、Memory
+  enabled/healthy、World online。SDK版の直接応答はなく、導入manifestと
+  その後のprocess起動時刻を照合した。こちらからサーバー操作は行っていない。
+
+正本と証拠は [Eumenes導入記録](../../../eumenes/spec/world-package-adoption-2026-11-07.md)
+および同repoの `verification-reports/world-package-adoption-2026-11-07/`。
+担当外の整形等6警告は別記し、製品DB・設定・秘密はコピー/変更していない。
+実モデル品質・実Runtime台帳/実仕事・24時間運用の正式受入は更新していない。
+今回の導入作業ではcommit/push・モデル生成API呼出しなし。
